@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semina · 메모장</title>
+    <link rel="preconnect" href="https://cdn.quilljs.com" />
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Pane 1: notebooks -->
+      <aside id="sidebar">
+        <div class="brand">📝 Semina</div>
+        <button id="newNoteBtn" class="primary-btn">＋ 새 노트</button>
+
+        <nav id="notebookList" class="notebook-list"></nav>
+
+        <form id="newNotebookForm" class="new-notebook">
+          <input
+            id="newNotebookInput"
+            type="text"
+            placeholder="새 노트북 이름…"
+            autocomplete="off"
+          />
+        </form>
+      </aside>
+
+      <!-- Pane 2: note list -->
+      <section id="noteListPane">
+        <header class="list-header">
+          <h2 id="currentNotebookName">모든 노트</h2>
+          <input id="searchInput" type="search" placeholder="검색…" autocomplete="off" />
+        </header>
+        <ul id="noteList" class="note-list"></ul>
+      </section>
+
+      <!-- Pane 3: editor -->
+      <section id="editorPane">
+        <div id="emptyState" class="empty-state">
+          <p>노트를 선택하거나 <b>새 노트</b>를 만들어 시작하세요.</p>
+        </div>
+
+        <div id="editorWrap" class="editor-wrap hidden">
+          <div class="editor-toolbar">
+            <input id="titleInput" type="text" placeholder="제목 없음" class="title-input" />
+            <div class="editor-actions">
+              <span id="saveState" class="save-state"></span>
+              <button id="pinBtn" class="icon-btn" title="고정">☆</button>
+              <button id="deleteBtn" class="icon-btn danger" title="삭제">🗑</button>
+            </div>
+          </div>
+          <div id="editor"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
